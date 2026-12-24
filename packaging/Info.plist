@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Shiro Injector</string>
+	<key>CFBundleExecutable</key>
+	<string>ShiroInjector</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.shiro.injector</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>ShiroInjector</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0-stable</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0-stable</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>MinimumOSVersion</key>
+	<string>5.0</string>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+		<integer>2</integer>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleDefault</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>CFBundleIconFiles</key>
+	<array>
+		<string>Icon</string>
+		<string>Icon-Small</string>
+		<string>Icon-Small-50</string>
+		<string>Icon-40</string>
+		<string>Icon-29</string>
+		<string>Icon-20</string>
+		<string>Icon-60</string>
+		<string>Icon-72</string>
+		<string>Icon-76</string>
+		<string>Icon-83.5@2x</string>
+	</array>
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>Icon</string>
+				<string>Icon-60</string>
+				<string>Icon-40</string>
+				<string>Icon-29</string>
+				<string>Icon-20</string>
+				<string>Icon-Small</string>
+				<string>Icon-Small-50</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
+	</dict>
+	<key>CFBundleIcons~ipad</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>Icon-72</string>
+				<string>Icon-76</string>
+				<string>Icon-83.5@2x</string>
+				<string>Icon-60</string>
+				<string>Icon-40</string>
+				<string>Icon-29</string>
+				<string>Icon-20</string>
+				<string>Icon-Small</string>
+				<string>Icon-Small-50</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
+	</dict>
+	<key>UILaunchImages</key>
+	<array>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-phone-320x480-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{320, 480}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-phone-320x568-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{320, 568}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-phone-375x667-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{375, 667}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-phone-414x736-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{414, 736}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-768x1024-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{768, 1024}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1024x768-Landscape</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Landscape</string>
+			<key>UILaunchImageSize</key><string>{1024, 768}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-834x1112-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{834, 1112}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1112x834-Landscape</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Landscape</string>
+			<key>UILaunchImageSize</key><string>{1112, 834}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1024x1366-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>9.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{1024, 1366}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1366x1024-Landscape</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>9.0</string>
+			<key>UILaunchImageOrientation</key><string>Landscape</string>
+			<key>UILaunchImageSize</key><string>{1366, 1024}</string>
+		</dict>
+	</array>
+	<key>UILaunchImages~ipad</key>
+	<array>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-768x1024-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{768, 1024}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1024x768-Landscape</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Landscape</string>
+			<key>UILaunchImageSize</key><string>{1024, 768}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-834x1112-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{834, 1112}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1112x834-Landscape</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>8.0</string>
+			<key>UILaunchImageOrientation</key><string>Landscape</string>
+			<key>UILaunchImageSize</key><string>{1112, 834}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1024x1366-Portrait</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>9.0</string>
+			<key>UILaunchImageOrientation</key><string>Portrait</string>
+			<key>UILaunchImageSize</key><string>{1024, 1366}</string>
+		</dict>
+		<dict>
+			<key>UILaunchImageName</key><string>Launch-pad-1366x1024-Landscape</string>
+			<key>UILaunchImageMinimumOSVersion</key><string>9.0</string>
+			<key>UILaunchImageOrientation</key><string>Landscape</string>
+			<key>UILaunchImageSize</key><string>{1366, 1024}</string>
+		</dict>
+	</array>
+</dict>
+</plist>

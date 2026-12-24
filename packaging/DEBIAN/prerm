@@ -1,0 +1,13 @@
+#!/bin/sh
+# stop the daemon through launchd first so its routes and dns are removed
+set -eu
+launchctl=/bin/launchctl
+[ -x "$launchctl" ] || launchctl=/usr/bin/launchctl
+plist=/Library/LaunchDaemons/com.shiro.injector.daemon.plist
+if [ -x "$launchctl" ]; then
+    "$launchctl" unload "$plist" >/dev/null 2>&1 || true
+fi
+if [ -x /usr/bin/shiroinjectord ]; then
+    killall shiroinjectord >/dev/null 2>&1 || true
+fi
+exit 0

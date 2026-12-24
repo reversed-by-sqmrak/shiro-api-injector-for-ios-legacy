@@ -1,0 +1,15 @@
+#!/bin/sh
+# profile store, account keys and logs are kept on removal
+set -eu
+rm -f /Library/LaunchDaemons/com.shiro.injector.daemon.plist
+rm -rf /Applications/ShiroInjector.app
+rm -rf /var/run/shiro-injector
+rm -rf /usr/share/shiro-injector
+if [ -x /usr/bin/uicache ]; then
+    if command -v su >/dev/null 2>&1 && id mobile >/dev/null 2>&1; then
+        su mobile -c /usr/bin/uicache >/dev/null 2>&1 || true
+    else
+        /usr/bin/uicache >/dev/null 2>&1 || true
+    fi
+fi
+exit 0

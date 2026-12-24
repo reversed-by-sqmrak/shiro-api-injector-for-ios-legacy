@@ -1,0 +1,10 @@
+Package: com.shiro.injector
+Name: Shiro Injector
+Version: 1.0.0-stable
+Architecture: all
+Description: WireGuard, AmneziaWG and MASQUE for jailbroken iOS 5 to 10
+Maintainer: sqmrak
+Author: sqmrak
+Section: Networking
+Priority: optional
+Depends: firmware (>= 5.0)

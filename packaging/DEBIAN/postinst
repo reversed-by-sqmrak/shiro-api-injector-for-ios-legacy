@@ -1,0 +1,35 @@
+#!/bin/sh
+# ios 5 package scripts cannot assume bash
+set -eu
+mkdir -p /var/root/Library/ShiroInjector /var/run/shiro-injector /usr/share/shiro-injector
+chmod 700 /var/root/Library/ShiroInjector
+chmod 755 /var/run/shiro-injector /usr/share/shiro-injector
+chown -R 501:0 /Applications/ShiroInjector.app 2>/dev/null || true
+launchctl=/bin/launchctl
+[ -x "$launchctl" ] || launchctl=/usr/bin/launchctl
+plist=/Library/LaunchDaemons/com.shiro.injector.daemon.plist
+if [ -x "$launchctl" ]; then
+    "$launchctl" unload "$plist" >/dev/null 2>&1 || true
+    "$launchctl" load -w "$plist" >/dev/null 2>&1 || true
+fi
+sleep 1
+if ! /usr/bin/shiroinjectorctl ping >/dev/null 2>&1; then
+    /usr/bin/shiroinjectorkick >/dev/null 2>&1 || true
+    i=0
+    while [ "$i" -lt 5 ]; do
+        sleep 1
+        if /usr/bin/shiroinjectorctl ping >/dev/null 2>&1; then break; fi
+        i=$((i + 1))
+    done
+fi
+if [ -x /usr/bin/uicache ]; then
+    if command -v su >/dev/null 2>&1 && id mobile >/dev/null 2>&1; then
+        su mobile -c /usr/bin/uicache >/dev/null 2>&1 || true
+    else
+        /usr/bin/uicache >/dev/null 2>&1 || true
+    fi
+fi
+if ! /usr/bin/shiroinjectorctl ping >/dev/null 2>&1; then
+    echo 'shiro injector: the daemon is not running yet, reboot before use' >&2
+fi
+exit 0

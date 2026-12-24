@@ -1,0 +1,168 @@
+# by sqmrak :3
+
+default = ["release"]
+
+[vars]
+TC = "${SI_TC}"
+
+[slice.armv7]
+cc = "${TC}/clang"
+flags = ["-target", "armv7-apple-ios5.0", "-B", "${TC}", "-isysroot", "${SI_SDK_V7}"]
+[slice.armv7.vars]
+OSSL = "${SI_OSSL_V7}"
+
+[slice.arm64]
+cc = "${TC}/clang"
+flags = ["-target", "arm64-apple-ios7.0", "-B", "${TC}", "-isysroot", "${SI_SDK_V64}"]
+[slice.arm64.vars]
+OSSL = "${SI_OSSL_V64}"
+
+[target.app]
+slices = ["armv7", "arm64"]
+output = "build/meow/${slice}/ShiroInjector"
+cflags = ["-O2", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter", "-Wno-deprecated-declarations", "-fno-objc-arc", "-fblocks", "-std=gnu99", "-Icommon", "-Icore/base", "-Icore/net", "-Iapp", "-Iapp/controllers", "-Iapp/support", "-Iapp/views"]
+ldflags = ["-framework", "Foundation", "-framework", "UIKit", "-framework", "CoreGraphics"]
+[[target.app.src]]
+files = ["app/*.m", "app/controllers/*.m", "app/support/*.m", "app/views/*.m", "common/SIControl.m"]
+
+[target.daemon]
+slices = ["armv7", "arm64"]
+output = "build/meow/${slice}/shiroinjectord"
+cflags = ["-O2", "-g", "-Wall", "-Wextra", "-Werror", "-Wshadow", "-Wstrict-prototypes", "-Wmissing-prototypes", "-Wno-unused-parameter", "-std=c99", "-Icommon", "-Icore/base", "-Icore/crypto", "-Icore/json", "-Icore/net", "-Icore/dpi", "-Icore/wireguard", "-Icore/warp", "-Icore/routing", "-Icore/ip", "-Icore/nat64", "-Icore/profile", "-Icore/store", "-Icore/cert", "-Icore/masque", "-Idaemon", "-I${OSSL}/include"]
+ldflags = ["${OSSL}/lib/libssl.a", "${OSSL}/lib/libcrypto.a", "-framework", "CoreFoundation", "-framework", "SystemConfiguration"]
+[[target.daemon.src]]
+files = ["core/*/*.c", "daemon/*.c"]
+exclude = ["daemon/kick.c"]
+
+[target.ctl]
+slices = ["armv7", "arm64"]
+output = "build/meow/${slice}/shiroinjectorctl"
+cflags = ["-O2", "-g", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter", "-fno-objc-arc", "-fblocks", "-std=gnu99", "-Icommon", "-Icore/base", "-Icore/net"]
+ldflags = ["-framework", "Foundation"]
+[[target.ctl.src]]
+files = ["cli/shiroinjectorctl.m", "common/SIControl.m"]
+
+[target.kick]
+slices = ["armv7", "arm64"]
+output = "build/meow/${slice}/shiroinjectorkick"
+cflags = ["-O2", "-g", "-Wall", "-Wextra", "-Werror", "-std=c99"]
+[[target.kick.src]]
+files = ["daemon/kick.c"]
+
+[fat.app-fat]
+from = "app"
+lipo = "${TC}/lipo"
+output = "build/ios/ShiroInjector"
+[fat.daemon-fat]
+from = "daemon"
+lipo = "${TC}/lipo"
+output = "build/ios/shiroinjectord"
+[fat.ctl-fat]
+from = "ctl"
+lipo = "${TC}/lipo"
+output = "build/ios/shiroinjectorctl"
+[fat.kick-fat]
+from = "kick"
+lipo = "${TC}/lipo"
+output = "build/ios/shiroinjectorkick"
+
+[icons.home]
+master = "resources/art/icon.png"
+out = "resources/generated/icons"
+
+[icons.home.sizes]
+"Icon.png" = 57
+"Icon@2x.png" = 114
+"Icon-72.png" = 72
+"Icon-72@2x.png" = 144
+"Icon-76.png" = 76
+"Icon-76@2x.png" = 152
+"Icon-83.5@2x.png" = 167
+"Icon-Small.png" = 29
+"Icon-Small@2x.png" = 58
+"Icon-Small-50.png" = 50
+"Icon-Small-50@2x.png" = 100
+"Icon-29.png" = 29
+"Icon-29@2x.png" = 58
+"Icon-29@3x.png" = 87
+"Icon-40.png" = 40
+"Icon-40@2x.png" = 80
+"Icon-40@3x.png" = 120
+"Icon-60.png" = 60
+"Icon-60@2x.png" = 120
+"Icon-60@3x.png" = 180
+"Icon-20.png" = 20
+"Icon-20@2x.png" = 40
+"Icon-20@3x.png" = 60
+
+[launch.main]
+out = "resources/generated/launch"
+background = "#e3e6ed"
+images = [
+    { name = "Default.png", width = 320, height = 480, scale = 1 },
+    { name = "Default@2x.png", width = 320, height = 480, scale = 2 },
+    { name = "Default-568h@2x.png", width = 320, height = 568, scale = 2 },
+    { name = "Default-667h.png", width = 750, height = 1334, scale = 1 },
+    { name = "Default-736h.png", width = 1242, height = 2208, scale = 1 },
+    { name = "Default-Portrait~ipad.png", width = 768, height = 1024, scale = 1 },
+    { name = "Default-Portrait@2x~ipad.png", width = 768, height = 1024, scale = 2 },
+    { name = "Default-Landscape~ipad.png", width = 1024, height = 768, scale = 1 },
+    { name = "Default-Landscape@2x~ipad.png", width = 1024, height = 768, scale = 2 },
+    { name = "Launch-phone-320x480-Portrait.png", width = 320, height = 480, scale = 1 },
+    { name = "Launch-phone-320x480-Portrait@2x.png", width = 320, height = 480, scale = 2 },
+    { name = "Launch-phone-320x568-Portrait@2x.png", width = 320, height = 568, scale = 2 },
+    { name = "Launch-phone-375x667-Portrait@2x.png", width = 375, height = 667, scale = 2 },
+    { name = "Launch-phone-414x736-Portrait@2x.png", width = 414, height = 736, scale = 2 },
+    { name = "Launch-phone-414x736-Portrait@3x.png", width = 414, height = 736, scale = 3 },
+    { name = "Launch-pad-768x1024-Portrait.png", width = 768, height = 1024, scale = 1 },
+    { name = "Launch-pad-768x1024-Portrait@2x.png", width = 768, height = 1024, scale = 2 },
+    { name = "Launch-pad-1024x768-Landscape.png", width = 1024, height = 768, scale = 1 },
+    { name = "Launch-pad-1024x768-Landscape@2x.png", width = 1024, height = 768, scale = 2 },
+    { name = "Launch-pad-834x1112-Portrait@2x.png", width = 834, height = 1112, scale = 2 },
+    { name = "Launch-pad-1112x834-Landscape@2x.png", width = 1112, height = 834, scale = 2 },
+    { name = "Launch-pad-1024x1366-Portrait@2x.png", width = 1024, height = 1366, scale = 2 },
+    { name = "Launch-pad-1366x1024-Landscape@2x.png", width = 1366, height = 1024, scale = 2 },
+]
+
+[step.power]
+run = [
+    ["mkdir", "-p", "resources/generated/ui"],
+    ["rsvg-convert", "-w", "68", "-o", "resources/generated/ui/power_off.png", "resources/art/power_off.svg"],
+    ["rsvg-convert", "-w", "136", "-o", "resources/generated/ui/power_off@2x.png", "resources/art/power_off.svg"],
+    ["rsvg-convert", "-w", "204", "-o", "resources/generated/ui/power_off@3x.png", "resources/art/power_off.svg"],
+    ["rsvg-convert", "-w", "68", "-o", "resources/generated/ui/power_on.png", "resources/art/power_on.svg"],
+    ["rsvg-convert", "-w", "136", "-o", "resources/generated/ui/power_on@2x.png", "resources/art/power_on.svg"],
+    ["rsvg-convert", "-w", "204", "-o", "resources/generated/ui/power_on@3x.png", "resources/art/power_on.svg"],
+]
+inputs = ["resources/art/power_*.svg"]
+outputs = ["resources/generated/ui/power_off.png", "resources/generated/ui/power_off@2x.png", "resources/generated/ui/power_off@3x.png", "resources/generated/ui/power_on.png", "resources/generated/ui/power_on@2x.png", "resources/generated/ui/power_on@3x.png"]
+
+[glyphs.check]
+src = ["resources/art/check.svg"]
+out = "resources/generated/ui"
+prefix = ""
+size = 22
+scales = [1, 2, 3]
+
+[step.test]
+run = [["make", "test"]]
+inputs = ["core/**/*", "daemon/**/*", "tests/**/*", "tests/Makefile", "Makefile"]
+stamp = "build/stamps/test"
+
+[step.app-bundle]
+needs = ["icons-home", "launch-main", "power", "glyphs-check", "app-fat"]
+run = [["bash", "scripts/stage_app.sh"]]
+inputs = ["packaging/Info.plist", "resources/generated/**/*", "resources/art/glyph-*.png", "scripts/stage_app.sh", "scripts/verify_app.sh", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "LICENSES/**/*"]
+outputs = ["build/ios/ShiroInjector.app/ShiroInjector", "build/ios/ShiroInjector.app/Info.plist"]
+
+[step.release]
+needs = ["test", "app-bundle", "daemon-fat", "ctl-fat", "kick-fat"]
+run = [["bash", "scripts/package.sh"]]
+inputs = ["packaging/**/*", "scripts/package.sh", "scripts/verify_package.py", "build/ios/**/*", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY_NOTICES.md", "LICENSES/**/*", "resources/roots.pem"]
+outputs = ["${SI_PACKAGE_OUTPUT:-build/ShiroInjector-v${field:packaging/DEBIAN/control:Version}.deb}"]
+
+[step.unsigned]
+needs = ["test", "app-bundle", "daemon-fat", "ctl-fat", "kick-fat"]
+run = [["bash", "scripts/package.sh", "--unsigned"]]
+inputs = ["packaging/**/*", "scripts/package.sh", "scripts/verify_package.py", "build/ios/**/*", "LICENSE", "NOTICE", "README.md", "THIRD_PARTY_NOTICES.md", "LICENSES/**/*", "resources/roots.pem"]
+outputs = ["${SI_PACKAGE_OUTPUT:-build/ShiroInjector-v${field:packaging/DEBIAN/control:Version}-unsigned.deb}"]

@@ -1,0 +1,11 @@
+shiro injector includes the wireguard, warp, json, tls, route and utun support
+written for shiro by sqmrak, licensed under the gnu general public license
+version 3. the injector specific code is new.
+
+openssl 3.5 is linked statically into the daemon. it is licensed under the
+apache license 2.0, see LICENSES/OpenSSL.txt.
+
+the hpack static table and huffman code were generated from rfc 7541, appendix a
+and appendix b. the ietf trust license applies to that material.
+
+the warp trust roots were copied from the mozilla ca store.
